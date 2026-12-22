@@ -3,8 +3,15 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.routers import subscriptions, users
 
 app = FastAPI(title="Subscription Tracker API")
+
+app.include_router(users.router)
+app.include_router(subscriptions.router)
+@app.get("/")
+def root():
+    return {"message": "Subscription Tracker API. See /docs for the endpoints."}
 
 
 @app.get("/health")
